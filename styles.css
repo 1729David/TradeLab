@@ -1,0 +1,124 @@
+/* ============================================================
+   TradeLab — design tokens & base styles
+   Calm, trustworthy fintech. Cool neutrals, azure accent,
+   tabular mono for figures.
+   ============================================================ */
+
+:root {
+  /* surfaces & ink */
+  --bg:        oklch(0.980 0.004 255);
+  --surface:   oklch(1 0 0);
+  --surface-2: oklch(0.968 0.005 255);
+  --surface-3: oklch(0.948 0.006 255);
+  --ink:       oklch(0.235 0.018 264);
+  --ink-soft:  oklch(0.470 0.014 264);
+  --ink-faint: oklch(0.620 0.011 264);
+  --line:      oklch(0.916 0.006 264);
+  --line-soft: oklch(0.945 0.005 264);
+
+  /* brand accent — trust azure */
+  --accent:        oklch(0.530 0.130 252);
+  --accent-press:  oklch(0.470 0.135 252);
+  --accent-ink:    oklch(0.430 0.140 252);
+  --accent-soft:   oklch(0.955 0.030 252);
+  --accent-line:   oklch(0.880 0.055 252);
+  --on-accent:     oklch(0.985 0.004 255);
+
+  /* semantic — gains / losses / caution */
+  --up:        oklch(0.585 0.135 156);
+  --up-soft:   oklch(0.955 0.040 156);
+  --down:      oklch(0.580 0.175 24);
+  --down-soft: oklch(0.962 0.038 24);
+  --warn:      oklch(0.720 0.130 74);
+  --warn-soft: oklch(0.965 0.050 80);
+
+  /* type */
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* shape */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+
+  /* shadow */
+  --sh-1: 0 1px 2px oklch(0.4 0.02 264 / 0.05), 0 1px 3px oklch(0.4 0.02 264 / 0.04);
+  --sh-2: 0 2px 6px oklch(0.4 0.02 264 / 0.06), 0 8px 24px oklch(0.4 0.02 264 / 0.07);
+  --sh-3: 0 12px 40px oklch(0.4 0.02 264 / 0.14), 0 4px 12px oklch(0.4 0.02 264 / 0.08);
+
+  /* layout */
+  --rail: 248px;
+  --gap: 22px;
+  --pad: 28px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root { height: 100%; }
+
+/* numeric figures */
+.tnum { font-family: var(--font-mono); font-feature-settings: "tnum" 1; letter-spacing: -0.02em; }
+
+/* scrollbars */
+*::-webkit-scrollbar { width: 11px; height: 11px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+::selection { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* utility */
+.up   { color: var(--up); }
+.down { color: var(--down); }
+
+button { font-family: inherit; cursor: pointer; }
+input, textarea { font-family: inherit; }
+
+/* focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* keyframes */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
